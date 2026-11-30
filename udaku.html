@@ -154,9 +154,9 @@ FAKE NEWS ALERT: THE FOLLOWING PAGE IS 50% TRUE. WE WON'T SAY WHICH 50%.
 </div>
 </footer>
 </div>
-<dialog id="nk-video" aria-label="Episode player" style="padding:0;border:0;background:transparent;max-width:min(1100px,94vw);width:100%;overflow:visible">
+<dialog id="nk-video" aria-label="Episode player" style="padding:0;border:0;background:transparent;max-width:min(1100px,94vw,calc((100vh - 48px) * 16 / 9));width:100%;overflow:visible">
 <div style="position:relative">
-<button type="button" id="nk-close" aria-label="Close video" style="position:absolute;top:-48px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font:700 22px/1 system-ui,sans-serif;cursor:pointer">&times;</button>
+<button type="button" id="nk-close" aria-label="Close video" style="position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.75);color:#fff;font:700 22px/1 system-ui,sans-serif;cursor:pointer">&times;</button>
 <div style="position:relative;width:100%;aspect-ratio:16/9;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)"><iframe id="nk-frame" title="NakuShow episode" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
 </div>
 </dialog>
