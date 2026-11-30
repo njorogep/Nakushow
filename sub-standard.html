@@ -15,8 +15,8 @@ a{color:#161412}a:hover{color:#B3201F}
 .ss-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 @media (max-width:900px){.ss-cols,.ss-two{grid-template-columns:minmax(0,1fr)}.ss-three{grid-template-columns:minmax(0,1fr)}.ss-six{grid-template-columns:repeat(3,minmax(0,1fr))}.ss-mast{font-size:56px !important}.ss-lead{font-size:40px !important}}
 </style>
-<style>.nk-switch{position:sticky;top:0;z-index:999;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:8px 16px;background:#222;color:#fff;font:600 13px/1.2 system-ui,sans-serif}.nk-switch div{display:flex;flex-wrap:wrap;gap:6px}.nk-switch a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid #555}.nk-switch a:hover{border-color:#fff;color:#fff}.nk-switch a[aria-current=page]{background:#fff;color:#111;border-color:#fff}</style>
-<style>html,body{overflow-x:hidden}</style>
+<style>.nk-switch{position:sticky;position:-webkit-sticky;top:0;z-index:999;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:8px 16px;background:#222;color:#fff;font:600 13px/1.2 system-ui,sans-serif}.nk-switch div{display:flex;flex-wrap:wrap;gap:6px}.nk-switch a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid #555}.nk-switch a:hover{border-color:#fff;color:#fff}.nk-switch a[aria-current=page]{background:#fff;color:#111;border-color:#fff}</style>
+<style>html,body{overflow-x:clip}</style>
 </head>
 <body>
 <nav class="nk-switch" aria-label="Design options"><span>NakuShow · design options</span><div><a href="sub-standard.html" aria-current="page">A · The Sub Standard</a><a href="breaking-desk.html">B · Breaking News Desk</a><a href="udaku.html">C · Udaku Tabloid</a></div></nav>
@@ -183,5 +183,27 @@ Watch the full story
 </div>
 </footer>
 </div>
+<dialog id="nk-video" aria-label="Episode player" style="padding:0;border:0;background:transparent;max-width:min(1100px,94vw);width:100%;overflow:visible">
+<div style="position:relative">
+<button type="button" id="nk-close" aria-label="Close video" style="position:absolute;top:-48px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font:700 22px/1 system-ui,sans-serif;cursor:pointer">&times;</button>
+<div style="position:relative;width:100%;aspect-ratio:16/9;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)"><iframe id="nk-frame" title="NakuShow episode" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+</div>
+</dialog>
+<style>#nk-video::backdrop{background:rgba(0,0,0,.82)}</style>
+<script>
+(function(){
+var d=document.getElementById('nk-video'),f=document.getElementById('nk-frame');
+function idOf(h){var m=h.match(/[?&]v=([\w-]{11})/)||h.match(/youtu\.be\/([\w-]{11})/)||h.match(/\/shorts\/([\w-]{11})/);return m&&m[1];}
+function close(){f.src='';if(d.open)d.close();}
+document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+var id=idOf(a.getAttribute('href'));if(!id||!d.showModal)return;
+e.preventDefault();f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';d.showModal();
+});
+document.getElementById('nk-close').addEventListener('click',close);
+d.addEventListener('click',function(e){if(e.target===d)close();});
+d.addEventListener('close',function(){f.src='';});
+})();
+</script>
 </body>
 </html>
